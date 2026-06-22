@@ -30,9 +30,14 @@ INSERT INTO lesson_progress (id, enrollment_id, lesson_id, score) VALUES
   (1, 1, 1, NULL)
 ON CONFLICT (id) DO NOTHING;
 
+INSERT INTO lesson_notes (id, user_id, course_id, lesson_id, content) VALUES
+  (1, 3, 1, 1, '今天学习了Vue 3项目的整体架构，重点理解了组合式API的优势。需要复习reactive和ref的区别。')
+ON CONFLICT (id) DO NOTHING;
+
 SELECT setval('users_id_seq', 10, true);
 SELECT setval('courses_id_seq', 10, true);
 SELECT setval('chapters_id_seq', 10, true);
 SELECT setval('lessons_id_seq', 10, true);
 SELECT setval('enrollments_id_seq', 10, true);
 SELECT setval('lesson_progress_id_seq', 10, true);
+SELECT setval('lesson_notes_id_seq', 10, true);
